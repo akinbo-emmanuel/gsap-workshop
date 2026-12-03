@@ -1,5 +1,44 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useRef } from "react";
+
 const GsapTimeline = () => {
-  // TODO: Implement the gsap timeline
+  const timelineRef = useRef(null);
+
+  useGSAP(() => {
+    const timeline = gsap.timeline({
+      repeat: -1,
+      yoyo: true,
+      repeatDelay: 1,
+    });
+    timelineRef.current = timeline;
+
+    timeline.to("#yellow-box", {
+      x: 250,
+      rotation: 360,
+      borderRadius: "100%",
+      duration: 2,
+      ease: "back.inOut",
+    });
+
+    timeline.to("#yellow-box", {
+      y: 250,
+      scale: 2,
+      rotation: 360,
+      borderRadius: "100%",
+      duration: 2,
+      ease: "back.inOut",
+    });
+
+    timeline.to("#yellow-box", {
+      x: 500,
+      scale: 1,
+      rotation: 360,
+      borderRadius: "8px",
+      duration: 2,
+      ease: "back.inOut",
+    });
+  }, []);
 
   return (
     <main>
@@ -35,8 +74,48 @@ const GsapTimeline = () => {
       </p>
 
       <div className="mt-20 space-y-10">
-        <button onClick={() => {}}>Play/Pause</button>
-
+        <div className="space-x-2.5">
+          <button
+            onClick={() => {
+              const timeline = timelineRef.current;
+              if (timeline.paused()) {
+                timeline.play();
+              } else {
+                timeline.pause();
+              }
+            }}
+          >
+            Play/Pause
+          </button>
+          <button
+            onClick={() => {
+              timelineRef.current.reverse();
+            }}
+          >
+            Reverse
+          </button>
+          <button
+            onClick={() => {
+              timelineRef.current.restart();
+            }}
+          >
+            Restart
+          </button>
+          <button
+            onClick={() => {
+              timelineRef.current.clear();
+            }}
+          >
+            Clear
+          </button>
+          <button
+            onClick={() => {
+              timelineRef.current.kill();
+            }}
+          >
+            Kill
+          </button>
+        </div>
         <div id="yellow-box" className="w-20 h-20 bg-yellow-500 rounded-lg" />
       </div>
     </main>
