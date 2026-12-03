@@ -46,7 +46,7 @@ const animations = [
 
 const Home = () => {
   return (
-    <main className="container">
+    <main>
       <div className="flex flex-col">
         <h1 className="text-3xl font-bold text-zinc-50">GSAP Animations</h1>
         <ol className="flex flex-col mt-10">
