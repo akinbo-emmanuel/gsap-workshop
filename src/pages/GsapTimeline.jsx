@@ -74,48 +74,18 @@ const GsapTimeline = () => {
       </p>
 
       <div className="mt-20 space-y-10">
-        <div className="space-x-2.5">
-          <button
-            onClick={() => {
-              const timeline = timelineRef.current;
-              if (timeline.paused()) {
-                timeline.play();
-              } else {
-                timeline.pause();
-              }
-            }}
-          >
-            Play/Pause
-          </button>
-          <button
-            onClick={() => {
-              timelineRef.current.reverse();
-            }}
-          >
-            Reverse
-          </button>
-          <button
-            onClick={() => {
-              timelineRef.current.restart();
-            }}
-          >
-            Restart
-          </button>
-          <button
-            onClick={() => {
-              timelineRef.current.clear();
-            }}
-          >
-            Clear
-          </button>
-          <button
-            onClick={() => {
-              timelineRef.current.kill();
-            }}
-          >
-            Kill
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            const timeline = timelineRef.current;
+            if (timeline.paused()) {
+              timeline.play();
+            } else {
+              timeline.pause();
+            }
+          }}
+        >
+          Play/Pause
+        </button>
         <div id="yellow-box" className="w-20 h-20 bg-yellow-500 rounded-lg" />
       </div>
     </main>
